@@ -15,7 +15,6 @@ class Event:
 events = [
     Event(1, "Tech Meetup"),
     Event(2, "Python Workshop"),
-    Event(3, "Hackathon"),
 ]
 
 
@@ -25,6 +24,11 @@ def find_event(event_id):
         if event.id == event_id:
             return event
     return None
+
+
+@app.route("/")
+def index():
+    return jsonify({"message": "Welcome to the Events API"}), 200
 
 
 @app.route("/events", methods=["GET"])
@@ -38,7 +42,6 @@ def create_event():
     if not data or "title" not in data:
         return jsonify({"error": "Title is required"}), 400
 
-    # Assign the next available ID
     new_id = max(event.id for event in events) + 1 if events else 1
     new_event = Event(new_id, data["title"])
     events.append(new_event)
