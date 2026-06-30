@@ -161,6 +161,72 @@ Test your endpoints using Postman or curl:
 
 ---
 
+## API Documentation
+
+This API manages a list of events stored in memory. All responses are JSON.
+
+### Routes
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/events` | Create a new event |
+| PATCH | `/events/<id>` | Update an event's title |
+| DELETE | `/events/<id>` | Remove an event |
+
+### Example Requests and Responses
+
+**Create an event**
+
+```bash
+curl -X POST http://localhost:5000/events \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Hackathon"}'
+```
+
+Response (`201 Created`):
+
+```json
+{"id": 3, "title": "Hackathon"}
+```
+
+**Update an event**
+
+```bash
+curl -X PATCH http://localhost:5000/events/1 \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Hackathon 2025"}'
+```
+
+Response (`200 OK`):
+
+```json
+{"id": 1, "title": "Hackathon 2025"}
+```
+
+**Delete an event**
+
+```bash
+curl -X DELETE http://localhost:5000/events/2
+```
+
+Response (`204 No Content`): empty body
+
+**Event not found**
+
+```bash
+curl -X PATCH http://localhost:5000/events/99 \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Ghost Event"}'
+```
+
+Response (`404 Not Found`):
+
+```json
+{"error": "Event not found"}
+```
+
+---
+
 ## Conclusion
 
 After completing this lab, you will:
